@@ -65,7 +65,7 @@ const items = ref([])
 
 const statusName = s => ({ pending: '待处理', ordered: '已下单', producing: '生产中', done: '已完成' }[s] || s)
 const statusType = s => ({ pending: 'warning', ordered: 'info', producing: 'primary', done: 'success' }[s] || '')
-const load = async () => { loading.value = true; try { list.value = await salesApi.orders({ size: 100 }) } finally { loading.value = false } }
+const load = async () => { loading.value = true; try { const r = await salesApi.orders({ size: 100 }); list.value = r.records || [] } finally { loading.value = false } }
 const openAdd = () => { Object.assign(order, { customerId: null, deliveryDate: null }); items.value = []; dialogVisible.value = true }
 const addItem = () => items.value.push({ productId: null, quantity: 1, unit: 'm2', unitPrice: 0 })
 const handleSave = async () => {

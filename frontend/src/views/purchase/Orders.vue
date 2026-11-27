@@ -38,7 +38,7 @@ const list = ref([]); const loading = ref(false)
 const suppliers = ref([]); const papers = ref([])
 const dialogVisible = ref(false)
 const form = reactive({ supplierId: null, paperId: null, quantityTon: 1, unitPriceTon: 0 })
-const load = async () => { loading.value = true; try { list.value = await purchaseApi.orders({ size: 100 }) } finally { loading.value = false } }
+const load = async () => { loading.value = true; try { const r = await purchaseApi.orders({ size: 100 }); list.value = r.records || [] } finally { loading.value = false } }
 const openAdd = () => { Object.assign(form, { supplierId: null, paperId: null, quantityTon: 1, unitPriceTon: 0 }); dialogVisible.value = true }
 const handleSave = async () => { await purchaseApi.save({ ...form }); ElMessage.success('创建成功'); dialogVisible.value = false; load() }
 const changeStatus = async row => { await purchaseApi.updateStatus(row.id, 'done'); ElMessage.success('已入库'); load() }
