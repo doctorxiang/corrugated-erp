@@ -15,7 +15,7 @@
         </el-form-item>
         <el-button type="primary" size="large" class="login-btn" :loading="loading" @click="handleLogin">登 录</el-button>
       </el-form>
-      <div class="tip">演示账号：admin / admin123</div>
+      <div class="tip">默认账号：admin / admin123</div>
     </div>
   </div>
 </template>

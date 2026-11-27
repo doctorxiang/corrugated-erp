@@ -242,7 +242,7 @@ INSERT INTO `pricing_rule` (`flute`,`ply`,`flute_coefficient`,`waste_rate`,`proc
 ('BC',5,2.6000,0.0600,0.4500,0),
 ('AB',5,2.8000,0.0650,0.4800,0);
 
--- 原纸卷（含一卷余卷用于演示余料利用）
+-- 原纸卷（含一卷余卷，用于验证余料统计）
 INSERT INTO `paper_roll` (`roll_no`,`paper_id`,`supplier_id`,`batch_no`,`width_mm`,`full_length_m`,`remain_length_m`,`weight_kg`,`is_remnant`,`location`) VALUES
 ('R20260001',1,1,'B260101',2500,3000,3000,850,0,'A区-01'),
 ('R20260002',2,1,'B260101',2500,3000,3000,720,0,'A区-02'),
@@ -359,7 +359,7 @@ INSERT INTO `fin_ar` (`ar_no`,`customer_id`,`sale_order_id`,`source_type`,`amoun
 ('AR20260001',1,1,'sale',15680.00,0.00,15680.00,'2026-12-30','unpaid','销售订单SO20260001自动生成'),
 ('AR20260002',2,2,'sale',9200.00,3000.00,6200.00,'2026-12-20','partial','销售订单SO20260002自动生成');
 
--- 应收：手工录入的历史欠款（用于账龄分析演示）
+-- 应收：手工录入的历史欠款，用于验证账龄分桶
 INSERT INTO `fin_ar` (`ar_no`,`customer_id`,`sale_order_id`,`source_type`,`amount`,`received_amount`,`balance`,`due_date`,`status`,`remark`) VALUES
 ('AR-M001',3,NULL,'manual',12000.00,0.00,12000.00,'2026-09-25','unpaid','手工期初应收'),
 ('AR-M002',1,NULL,'manual',8000.00,2000.00,6000.00,'2026-10-20','partial','手工期初应收'),
