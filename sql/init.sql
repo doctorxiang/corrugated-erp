@@ -209,13 +209,13 @@ CREATE TABLE `stock_transaction` (
 INSERT INTO `sys_user` (`username`,`password`,`real_name`,`role`) VALUES
 ('admin','$2a$10$PIk9Y7Ai.DBkMMcGFqQZVOKd7ogzj9fjf0iEPZEPnsHU4633Hn0tW','系统管理员','admin');
 
--- 客户与供应商
+-- 客户与供应商（示例数据：企业名、联系人、电话、地址均为虚构）
 INSERT INTO `base_partner` (`type`,`name`,`contact`,`phone`,`address`,`credit_limit`) VALUES
-('customer','华兴包装制品有限公司','张经理','13800138001','深圳市宝安区','500000'),
-('customer','远景纸箱厂','李老板','13800138002','东莞市厚街镇','300000'),
-('customer','通达集团','王采购','13800138003','广州市黄埔区','800000'),
-('supplier','玖龙纸业(东莞)有限公司','陈销售','13900139001','东莞市麻涌镇',0),
-('supplier','理文造纸有限公司','刘经理','13900139002','东莞市洪梅镇',0);
+('customer','星禾包装制品有限公司','张经理','13800138001','深圳市宝安区','500000'),
+('customer','恒益纸箱厂','李经理','13800138002','东莞市厚街镇','300000'),
+('customer','广源实业集团','王经理','13800138003','广州市黄埔区','800000'),
+('supplier','华泰纸业(东莞)有限公司','陈经理','13800138004','东莞市麻涌镇',0),
+('supplier','中盛造纸有限公司','刘经理','13800138005','东莞市洪梅镇',0);
 
 -- 原纸品类
 INSERT INTO `base_paper` (`paper_code`,`paper_name`,`paper_type`,`grammage`,`width_mm`,`unit_price_ton`,`supplier_id`) VALUES
